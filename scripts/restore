@@ -23,13 +23,20 @@ chmod -R 755 "$install_dir"
 #=================================================
 ynh_script_progression "Restoring the data directory..."
 
+# A core-only backup, or the safety backup an upgrade rolls back to, carries no data directory: then the live one stays
+# as it is, since the copy left in it may be older than the live database.
+archived=false
+[ -e "$YNH_CWD$data_dir" ] && archived=true
+
 ynh_restore "$data_dir"
 
-# The copy the backup made is consistent; the live files next to it may not be, and SQLite would replay the
-# write-ahead log onto it
-cp "$data_dir/backup/yunohost.db" "$data_dir/plaintext.db"
-ynh_safe_rm "$data_dir/plaintext.db-wal"
-ynh_safe_rm "$data_dir/plaintext.db-shm"
+# The copy the backup made is consistent; the live files next to it in the archive may not be, and SQLite would replay
+# the write-ahead log onto it.
+if $archived && [ -f "$data_dir/backup/yunohost.db" ]; then
+    cp "$data_dir/backup/yunohost.db" "$data_dir/plaintext.db"
+    ynh_safe_rm "$data_dir/plaintext.db-wal"
+    ynh_safe_rm "$data_dir/plaintext.db-shm"
+fi
 
 chown -R "$app:$app" "$data_dir"
 
