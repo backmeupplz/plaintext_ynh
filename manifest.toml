@@ -6,7 +6,7 @@ id = "plaintext"
 name = "Plaintext"
 description.en = "End-to-end encrypted password manager server that only ever holds ciphertext"
 
-version = "0.1.22~ynh1"
+version = "0.1.23~ynh1"
 
 maintainers = ["backmeupplz"]
 
@@ -35,10 +35,10 @@ ram.runtime = "50M"
 [resources]
     [resources.sources.main]
     in_subdir = false
-    amd64.url = "https://github.com/backmeupplz/plaintext/releases/download/v0.1.22/plaintext-server-x86_64-unknown-linux-musl.tar.gz"
-    amd64.sha256 = "7cb6e0109d4f5426378a35d43e6c052fc102a85f6f26e892fad43fe021b4603b"
-    arm64.url = "https://github.com/backmeupplz/plaintext/releases/download/v0.1.22/plaintext-server-aarch64-unknown-linux-musl.tar.gz"
-    arm64.sha256 = "4b21f3576fbcf91a296fc2d447fe9fcc4d2acf659ab9c6fb46e02cc311fe76e9"
+    amd64.url = "https://github.com/backmeupplz/plaintext/releases/download/v0.1.23/plaintext-server-x86_64-unknown-linux-musl.tar.gz"
+    amd64.sha256 = "80044aa34e676e30abf464c5c74f81a53a2520c96eae25727c55a4f50e9c4cf3"
+    arm64.url = "https://github.com/backmeupplz/plaintext/releases/download/v0.1.23/plaintext-server-aarch64-unknown-linux-musl.tar.gz"
+    arm64.sha256 = "af7a3dbf591106eb757561d373886170e49fcb1a76c296ea69977114be8f8410"
 
     autoupdate.asset.amd64 = "^plaintext-server-x86_64-unknown-linux-musl\\.tar\\.gz$"
     autoupdate.asset.arm64 = "^plaintext-server-aarch64-unknown-linux-musl\\.tar\\.gz$"
